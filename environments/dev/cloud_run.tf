@@ -1,4 +1,3 @@
-
 resource "google_pubsub_subscription" "ingestion_debug" {
   project = var.project_id
   name    = "sub-pcb-ingestion-debug"
@@ -15,7 +14,7 @@ resource "google_cloud_run_v2_job" "intake" {
       service_account = google_service_account.intake_job.email
 
       containers {
-        image = "us-central1-docker.pkg.dev/${var.project_id}/pcb-repo/intake:v1"
+        image = "${var.region}-docker.pkg.dev/${var.project_id}/pcb-repo/intake:v1"
 
         env {
           name  = "PROJECT_ID"
